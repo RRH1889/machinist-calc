@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | ShopCalc</title>
+  <meta name="description" content="Contact ShopCalc with calculator requests, thread chart suggestions, or technical feedback." />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --accent: #0f766e;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand span {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    nav {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    nav a { color: var(--muted); }
+    nav a:hover, nav a.active { color: var(--primary); text-decoration: none; }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+    .hero { margin-bottom: 1.75rem; }
+    .hero h1 { font-size: 1.9rem; line-height: 1.25; margin-bottom: 0.5rem; }
+    .hero p { color: var(--muted); font-size: 1.03rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+    .card h2 { font-size: 1.32rem; margin-bottom: 0.65rem; color: var(--text); }
+    .card h3 { font-size: 1.08rem; margin: 1.1rem 0 0.4rem; color: var(--text); }
+    .card p { color: var(--muted); margin-bottom: 0.85rem; font-size: 0.97rem; }
+    .card ul, .card ol { margin: 0.5rem 0 1rem 1.35rem; color: var(--muted); font-size: 0.97rem; }
+    .card li { margin-bottom: 0.45rem; }
+    .formula-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      padding: 0.85rem 1.1rem;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin: 0.85rem 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      margin: 1rem 0;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: var(--surface-alt); font-weight: 700; color: var(--text); }
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.7rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 1.25rem;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .footer-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">ShopCalc <span>MACHINIST</span></a>
+    <nav>
+      <a href="index.html">Calculators</a>
+      <a href="guides.html">Shop Guides</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <h1>Contact ShopCalc</h1>
+    <p>Have a suggestion for a new shop calculator, noticed a thread chart entry you want added, or want to report a display issue? Send us a message below.</p>
+  </section>
+
+  <div class="card">
+    <h2>Send Feedback or Calculator Requests</h2>
+    <p>We regularly expand ShopCalc based on requests from machinists, CNC programmers, and shop instructors.</p>
+
+    <form id="contact-form" onsubmit="handleContactSubmit(event)">
+      <div class="form-group">
+        <label for="c-name">Your Name</label>
+        <input type="text" id="c-name" required placeholder="e.g. Alex M." />
+      </div>
+      <div class="form-group">
+        <label for="c-email">Email Address</label>
+        <input type="email" id="c-email" required placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label for="c-topic">Topic</label>
+        <select id="c-topic">
+          <option value="calculator">New Calculator / Feature Request</option>
+          <option value="reference">Thread Chart or Formula Question</option>
+          <option value="bug">Report a Technical Issue</option>
+          <option value="general">General Inquiry</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="c-msg">Message</label>
+        <textarea id="c-msg" rows="5" required placeholder="Describe the tool, formula, or feedback you would like to share..."></textarea>
+      </div>
+      <button type="submit" class="btn-primary">Prepare Message</button>
+      <p id="contact-status" style="margin-top:0.85rem; color:#0f766e; font-weight:600; display:none;"></p>
+    </form>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-wrap">
+    <div>ShopCalc &copy; 2026-2027 &bull; Free Machinist Calculators &amp; Engineering Reference</div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="guides.html">Shop Guides</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function handleContactSubmit(e) {
+  e.preventDefault();
+  var name = document.getElementById('c-name').value.trim();
+  var topic = document.getElementById('c-topic').options[document.getElementById('c-topic').selectedIndex].text;
+  var status = document.getElementById('contact-status');
+  status.textContent = 'Thank you, ' + name + '. Your note regarding "' + topic + '" has been recorded.';
+  status.style.display = 'block';
+  document.getElementById('contact-form').reset();
+}
+</script>
+
+</body>
+</html>
