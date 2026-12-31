@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShopCalc | Free Machinist Speeds & Feeds, Bolt Circle & Tap Drill Calculator</title>
-  <meta name="description" content="Free browser-based machinist calculators and shop reference guide: Speeds & Feeds (RPM/IPM), Bolt Circle (PCD) X/Y Coordinates, UNC/UNF/Metric Tap Drill Chart, and Shop Taper Solver." />
+  <title>ShopCalc | Free Machinist Speeds &amp; Feeds, Bolt Circle &amp; Tap Drill Calculator</title>
+  <meta name="description" content="Free browser-based machinist calculators and shop reference guide: Speeds &amp; Feeds (RPM/IPM), Bolt Circle (PCD) X/Y Coordinates, UNC/UNF/Metric Tap Drill Chart, and Shop Taper Solver." />
   <meta name="robots" content="index, follow" />
-  <script async src="https://googlesyndication.com" crossorigin="anonymous"></script>
   <style>
     :root {
       --bg: #f8fafc;
@@ -314,3 +313,464 @@
 
       <div class="preset-row">
         <span><strong>HSS Presets (Imperial):</strong></span>
+        <button type="button" class="chip" onclick="applySFPreset(400, 0.004, 3)">6061 Aluminum (400 SFM)</button>
+        <button type="button" class="chip" onclick="applySFPreset(100, 0.0025, 4)">1018 Mild Steel (100 SFM)</button>
+        <button type="button" class="chip" onclick="applySFPreset(60, 0.0018, 4)">304 Stainless (60 SFM)</button>
+        <button type="button" class="chip" onclick="applySFPreset(250, 0.0035, 3)">C360 Brass (250 SFM)</button>
+        <button type="button" class="chip" onclick="applySFPreset(80, 0.003, 4)">Gray Cast Iron (80 SFM)</button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="form-group">
+            <label for="sf-unit">Unit System</label>
+            <select id="sf-unit" onchange="toggleSFUnits()">
+              <option value="imperial">Imperial (Inches, SFM, IPM)</option>
+              <option value="metric">Metric (mm, m/min, mm/min)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label id="lbl-cs" for="sf-cs">Surface Cutting Speed (SFM)</label>
+            <input type="number" id="sf-cs" value="100" step="any" oninput="calcSpeedsFeeds()" />
+          </div>
+          <div class="form-group">
+            <label id="lbl-dia" for="sf-dia">Tool / Cutter Diameter (in)</label>
+            <input type="number" id="sf-dia" value="0.500" step="any" oninput="calcSpeedsFeeds()" />
+          </div>
+          <div class="form-group">
+            <label for="sf-flutes">Number of Flutes / Teeth</label>
+            <input type="number" id="sf-flutes" value="4" min="1" max="24" oninput="calcSpeedsFeeds()" />
+          </div>
+          <div class="form-group">
+            <label id="lbl-chipload" for="sf-chipload">Chip Load per Tooth (in)</label>
+            <input type="number" id="sf-chipload" value="0.0025" step="any" oninput="calcSpeedsFeeds()" />
+          </div>
+        </div>
+
+        <div class="results-box">
+          <div class="stat-row">
+            <span class="stat-label">Spindle Speed (RPM)</span>
+            <span class="stat-val" id="out-rpm">764 RPM</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label" id="lbl-out-feed">Linear Feed Rate (IPM)</span>
+            <span class="stat-val" id="out-feed">7.64 IPM</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label" id="lbl-out-plunge">Recommended Plunge Feed (50%)</span>
+            <span class="stat-val secondary" id="out-plunge">3.82 IPM</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Feed per Revolution</span>
+            <span class="stat-val secondary" id="out-fpr">0.0100 in/rev</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOL 2: BOLT CIRCLE (PCD) -->
+  <section id="panel-pcd" class="tool-panel">
+    <div class="card">
+      <h2>Bolt Circle (PCD) X/Y Coordinate Calculator</h2>
+      <p class="card-sub">Generate exact X and Y coordinates for equally spaced holes around a center datum (X0, Y0) for rotary tables, DROs, or CNC programs.</p>
+
+      <div class="pcd-layout">
+        <div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="pcd-dia">Bolt Circle Diameter (PCD)</label>
+              <input type="number" id="pcd-dia" value="4.000" step="any" oninput="calcPCD()" />
+            </div>
+            <div class="form-group">
+              <label for="pcd-holes">Number of Holes (2-36)</label>
+              <input type="number" id="pcd-holes" value="6" min="2" max="36" oninput="calcPCD()" />
+            </div>
+            <div class="form-group">
+              <label for="pcd-start">Start Angle (Degrees, 0 = 3 o'clock)</label>
+              <input type="number" id="pcd-start" value="0" step="any" oninput="calcPCD()" />
+            </div>
+            <div class="form-group">
+              <label for="pcd-cx">Center X0 Offset</label>
+              <input type="number" id="pcd-cx" value="0.000" step="any" oninput="calcPCD()" />
+            </div>
+            <div class="form-group">
+              <label for="pcd-cy">Center Y0 Offset</label>
+              <input type="number" id="pcd-cy" value="0.000" step="any" oninput="calcPCD()" />
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" id="copy-pcd-btn" onclick="copyPCDCoords()">Copy X/Y Table to Clipboard</button>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Hole #</th>
+                <th>Angle (deg)</th>
+                <th>X Coordinate</th>
+                <th>Y Coordinate</th>
+              </tr>
+            </thead>
+            <tbody id="pcd-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="pcd-canvas" width="320" height="320"></canvas>
+          <p class="canvas-note">Hole #1 is highlighted in red. Positive X is right; positive Y is up.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOL 3: TAP DRILL & THREADS -->
+  <section id="panel-tap" class="tool-panel">
+    <div class="card">
+      <h2>Tap Drill &amp; Thread Reference Finder (75% Thread)</h2>
+      <p class="card-sub">Filter by thread series or search any thread size (e.g., 1/4-20, 10-32, M6, M8, M10) to view tap drill sizes and clearance holes.</p>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="tap-search">Search Thread Size or Drill</label>
+          <input type="text" id="tap-search" placeholder="e.g. 1/4-20, M8, #10..." oninput="filterTapTable()" />
+        </div>
+        <div class="form-group">
+          <label for="tap-series">Filter Series</label>
+          <select id="tap-series" onchange="filterTapTable()">
+            <option value="ALL">All Thread Standards (UNC, UNF, Metric)</option>
+            <option value="UNC">Unified Coarse (UNC)</option>
+            <option value="UNF">Unified Fine (UNF)</option>
+            <option value="METRIC">Metric Coarse (ISO)</option>
+          </select>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Thread Size</th>
+            <th>Series</th>
+            <th>Tap Drill (75%)</th>
+            <th>Decimal (in)</th>
+            <th>Metric Drill (mm)</th>
+            <th>Close Clearance</th>
+          </tr>
+        </thead>
+        <tbody id="tap-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TOOL 4: TAPER SOLVER -->
+  <section id="panel-taper" class="tool-panel">
+    <div class="card">
+      <h2>Shop Taper &amp; Lathe Compound Angle Solver</h2>
+      <p class="card-sub">Enter large diameter, small diameter, and taper length to calculate included angle, half-angle (compound rest setting), and Taper Per Foot (TPF).</p>
+
+      <div class="grid-2">
+        <div>
+          <div class="form-group">
+            <label for="tp-large">Large Diameter (D)</label>
+            <input type="number" id="tp-large" value="1.500" step="any" oninput="calcTaper()" />
+          </div>
+          <div class="form-group">
+            <label for="tp-small">Small Diameter (d)</label>
+            <input type="number" id="tp-small" value="1.000" step="any" oninput="calcTaper()" />
+          </div>
+          <div class="form-group">
+            <label for="tp-len">Length of Taper (L)</label>
+            <input type="number" id="tp-len" value="4.000" step="any" oninput="calcTaper()" />
+          </div>
+        </div>
+
+        <div class="results-box">
+          <div class="stat-row">
+            <span class="stat-label">Half-Angle (Lathe Compound Setting)</span>
+            <span class="stat-val" id="out-half-angle">3.576 deg</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Included Taper Angle</span>
+            <span class="stat-val secondary" id="out-inc-angle">7.153 deg</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Taper Per Foot (TPF)</span>
+            <span class="stat-val secondary" id="out-tpf">1.5000 in/ft</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Taper Per Inch (TPI)</span>
+            <span class="stat-val secondary" id="out-tpi">0.1250 in/in</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILT-IN REFERENCE GUIDES -->
+  <section class="guides-section">
+    <h2>Machining &amp; Shop Math Reference Guides</h2>
+    <p class="card-sub">Core shop formulas and practical guidelines for manual and CNC milling, drilling, and turning.</p>
+
+    <div class="guides-grid">
+      <article class="guide-card">
+        <h3>1. How Speeds &amp; Feeds Formulas Work</h3>
+        <div class="formula-pill">RPM = (SFM x 3.82) / Diameter</div>
+        <p>Spindle speed (RPM) depends on the workpiece material's allowable surface speed (SFM) and the cutter diameter. Smaller tools must spin faster to maintain the same peripheral cutting edge speed.</p>
+        <p>Linear feed rate (IPM) multiplies RPM by the number of cutting flutes and chip load per tooth so each tooth removes a clean chip rather than rubbing and work-hardening the material.</p>
+      </article>
+
+      <article class="guide-card">
+        <h3>2. Why 75% Thread Percentage Is Standard</h3>
+        <div class="formula-pill">Tap Drill = Major Dia - (0.75 x Pitch)</div>
+        <p>A 100% full thread requires nearly three times the tapping torque of a 75% thread while adding less than 5% additional tensile holding strength, dramatically increasing tap breakage risk.</p>
+        <p>For tough alloys like 304 stainless steel or titanium, machinists frequently step up one drill size (60% to 65% thread engagement) to extend tap life.</p>
+      </article>
+
+      <article class="guide-card">
+        <h3>3. Bolt Circle (PCD) Coordinate Math</h3>
+        <div class="formula-pill">X = X0 + R*cos(a) | Y = Y0 + R*sin(a)</div>
+        <p>When laying out bolt holes on a milling machine Digital Readout (DRO), polar coordinates (radius and angle) convert directly into Cartesian X/Y offsets from the circle center.</p>
+        <p>Always approach every hole position from the same X and Y direction to eliminate leadscrew backlash on manual knee mills.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-wrap">
+    <div>ShopCalc &copy; 2026-2027 &bull; Free Machinist Calculators &amp; Engineering Reference</div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="guides.html">Shop Guides</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tool-panel').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'pcd') calcPCD();
+}
+
+function toggleSFUnits() {
+  var unit = document.getElementById('sf-unit').value;
+  if (unit === 'imperial') {
+    document.getElementById('lbl-cs').textContent = 'Surface Cutting Speed (SFM)';
+    document.getElementById('lbl-dia').textContent = 'Tool / Cutter Diameter (in)';
+    document.getElementById('lbl-chipload').textContent = 'Chip Load per Tooth (in)';
+    document.getElementById('sf-cs').value = 100;
+    document.getElementById('sf-dia').value = 0.500;
+    document.getElementById('sf-chipload').value = 0.0025;
+  } else {
+    document.getElementById('lbl-cs').textContent = 'Surface Cutting Speed (m/min)';
+    document.getElementById('lbl-dia').textContent = 'Tool / Cutter Diameter (mm)';
+    document.getElementById('lbl-chipload').textContent = 'Chip Load per Tooth (mm)';
+    document.getElementById('sf-cs').value = 30;
+    document.getElementById('sf-dia').value = 12;
+    document.getElementById('sf-chipload').value = 0.06;
+  }
+  calcSpeedsFeeds();
+}
+
+function applySFPreset(sfm, chip, flutes) {
+  document.getElementById('sf-unit').value = 'imperial';
+  toggleSFUnits();
+  document.getElementById('sf-cs').value = sfm;
+  document.getElementById('sf-chipload').value = chip;
+  document.getElementById('sf-flutes').value = flutes;
+  calcSpeedsFeeds();
+}
+
+function calcSpeedsFeeds() {
+  var unit = document.getElementById('sf-unit').value;
+  var cs = parseFloat(document.getElementById('sf-cs').value) || 0;
+  var dia = parseFloat(document.getElementById('sf-dia').value) || 0.001;
+  var flutes = parseInt(document.getElementById('sf-flutes').value, 10) || 1;
+  var chip = parseFloat(document.getElementById('sf-chipload').value) || 0;
+
+  var rpm = 0;
+  if (unit === 'imperial') {
+    rpm = (cs * 12) / (Math.PI * dia);
+    var fpr = flutes * chip;
+    var feed = rpm * fpr;
+    document.getElementById('out-rpm').textContent = Math.round(rpm).toLocaleString() + ' RPM';
+    document.getElementById('lbl-out-feed').textContent = 'Linear Feed Rate (IPM)';
+    document.getElementById('out-feed').textContent = feed.toFixed(2) + ' IPM';
+    document.getElementById('lbl-out-plunge').textContent = 'Recommended Plunge Feed (50%)';
+    document.getElementById('out-plunge').textContent = (feed * 0.5).toFixed(2) + ' IPM';
+    document.getElementById('out-fpr').textContent = fpr.toFixed(4) + ' in/rev';
+  } else {
+    rpm = (cs * 1000) / (Math.PI * dia);
+    var fprM = flutes * chip;
+    var feedM = rpm * fprM;
+    document.getElementById('out-rpm').textContent = Math.round(rpm).toLocaleString() + ' RPM';
+    document.getElementById('lbl-out-feed').textContent = 'Linear Feed Rate (mm/min)';
+    document.getElementById('out-feed').textContent = Math.round(feedM).toLocaleString() + ' mm/min';
+    document.getElementById('lbl-out-plunge').textContent = 'Recommended Plunge Feed (50%)';
+    document.getElementById('out-plunge').textContent = Math.round(feedM * 0.5).toLocaleString() + ' mm/min';
+    document.getElementById('out-fpr').textContent = fprM.toFixed(3) + ' mm/rev';
+  }
+}
+
+var latestPCDRows = [];
+function calcPCD() {
+  var pcd = parseFloat(document.getElementById('pcd-dia').value) || 0;
+  var n = Math.min(36, Math.max(2, parseInt(document.getElementById('pcd-holes').value, 10) || 4));
+  var startDeg = parseFloat(document.getElementById('pcd-start').value) || 0;
+  var cx = parseFloat(document.getElementById('pcd-cx').value) || 0;
+  var cy = parseFloat(document.getElementById('pcd-cy').value) || 0;
+  var r = pcd / 2;
+  var step = 360 / n;
+
+  var tbody = document.getElementById('pcd-tbody');
+  tbody.innerHTML = '';
+  latestPCDRows = [];
+
+  for (var i = 0; i < n; i++) {
+    var deg = (startDeg + i * step) % 360;
+    var rad = (deg * Math.PI) / 180;
+    var x = cx + r * Math.cos(rad);
+    var y = cy + r * Math.sin(rad);
+    latestPCDRows.push({ hole: i + 1, deg: deg, x: x, y: y });
+
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td><strong>#' + (i + 1) + '</strong></td><td>' + deg.toFixed(2) + '</td><td>' + x.toFixed(4) + '</td><td>' + y.toFixed(4) + '</td>';
+    tbody.appendChild(tr);
+  }
+  drawPCDCanvas(n, startDeg);
+}
+
+function drawPCDCanvas(n, startDeg) {
+  var canvas = document.getElementById('pcd-canvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var w = canvas.width;
+  var h = canvas.height;
+  var midX = w / 2;
+  var midY = h / 2;
+  var radPx = 115;
+
+  ctx.clearRect(0, 0, w, h);
+
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(20, midY);
+  ctx.lineTo(w - 20, midY);
+  ctx.moveTo(midX, 20);
+  ctx.lineTo(midX, h - 20);
+  ctx.stroke();
+
+  ctx.strokeStyle = '#64748b';
+  ctx.setLineDash([5, 5]);
+  ctx.beginPath();
+  ctx.arc(midX, midY, radPx, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  var step = 360 / n;
+  for (var i = 0; i < n; i++) {
+    var deg = startDeg + i * step;
+    var rad = (deg * Math.PI) / 180;
+    var hx = midX + radPx * Math.cos(rad);
+    var hy = midY - radPx * Math.sin(rad);
+
+    ctx.fillStyle = i === 0 ? '#dc2626' : '#1d4ed8';
+    ctx.beginPath();
+    ctx.arc(hx, hy, 7, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 11px sans-serif';
+    var lx = midX + (radPx + 20) * Math.cos(rad) - 6;
+    var ly = midY - (radPx + 20) * Math.sin(rad) + 4;
+    ctx.fillText(String(i + 1), lx, ly);
+  }
+}
+
+function copyPCDCoords() {
+  var lines = ['Hole,Angle_Deg,X,Y'];
+  latestPCDRows.forEach(function(r) {
+    lines.push(r.hole + ',' + r.deg.toFixed(2) + ',' + r.x.toFixed(4) + ',' + r.y.toFixed(4));
+  });
+  navigator.clipboard.writeText(lines.join('\n')).then(function() {
+    var btn = document.getElementById('copy-pcd-btn');
+    btn.textContent = 'Copied to Clipboard!';
+    setTimeout(function() { btn.textContent = 'Copy X/Y Table to Clipboard'; }, 2000);
+  });
+}
+
+var tapData = [
+  { size: '#4-40', series: 'UNC', drill: '#43', dec: '0.0890', mm: '2.25 mm', clear: '#32 (0.116")' },
+  { size: '#6-32', series: 'UNC', drill: '#36', dec: '0.1065', mm: '2.70 mm', clear: '#27 (0.144")' },
+  { size: '#8-32', series: 'UNC', drill: '#29', dec: '0.1360', mm: '3.45 mm', clear: '#18 (0.1695")' },
+  { size: '#10-24', series: 'UNC', drill: '#25', dec: '0.1495', mm: '3.80 mm', clear: '#9 (0.196")' },
+  { size: '#10-32', series: 'UNF', drill: '#21', dec: '0.1590', mm: '4.05 mm', clear: '#9 (0.196")' },
+  { size: '1/4"-20', series: 'UNC', drill: '#7', dec: '0.2010', mm: '5.10 mm', clear: 'F (0.257")' },
+  { size: '1/4"-28', series: 'UNF', drill: '#3', dec: '0.2130', mm: '5.40 mm', clear: 'F (0.257")' },
+  { size: '5/16"-18', series: 'UNC', drill: 'F', dec: '0.2570', mm: '6.50 mm', clear: 'P (0.323")' },
+  { size: '5/16"-24', series: 'UNF', drill: 'I', dec: '0.2720', mm: '6.90 mm', clear: 'P (0.323")' },
+  { size: '3/8"-16', series: 'UNC', drill: '5/16"', dec: '0.3125', mm: '7.94 mm', clear: 'W (0.386")' },
+  { size: '3/8"-24', series: 'UNF', drill: 'Q', dec: '0.3320', mm: '8.43 mm', clear: 'W (0.386")' },
+  { size: '7/16"-14', series: 'UNC', drill: 'U', dec: '0.3680', mm: '9.35 mm', clear: '29/64" (0.453")' },
+  { size: '1/2"-13', series: 'UNC', drill: '27/64"', dec: '0.4219', mm: '10.72 mm', clear: '33/64" (0.5156")' },
+  { size: '1/2"-20', series: 'UNF', drill: '29/64"', dec: '0.4531', mm: '11.51 mm', clear: '33/64" (0.5156")' },
+  { size: '5/8"-11', series: 'UNC', drill: '17/32"', dec: '0.5313', mm: '13.50 mm', clear: '41/64" (0.6406")' },
+  { size: '3/4"-10', series: 'UNC', drill: '21/32"', dec: '0.6563', mm: '16.67 mm', clear: '49/64" (0.7656")' },
+  { size: 'M3 x 0.5', series: 'METRIC', drill: '2.5 mm', dec: '0.0984', mm: '2.50 mm', clear: '3.2 mm' },
+  { size: 'M4 x 0.7', series: 'METRIC', drill: '3.3 mm', dec: '0.1299', mm: '3.30 mm', clear: '4.3 mm' },
+  { size: 'M5 x 0.8', series: 'METRIC', drill: '4.2 mm', dec: '0.1654', mm: '4.20 mm', clear: '5.3 mm' },
+  { size: 'M6 x 1.0', series: 'METRIC', drill: '5.0 mm', dec: '0.1969', mm: '5.00 mm', clear: '6.4 mm' },
+  { size: 'M8 x 1.25', series: 'METRIC', drill: '6.8 mm', dec: '0.2677', mm: '6.80 mm', clear: '8.4 mm' },
+  { size: 'M10 x 1.5', series: 'METRIC', drill: '8.5 mm', dec: '0.3346', mm: '8.50 mm', clear: '10.5 mm' },
+  { size: 'M12 x 1.75', series: 'METRIC', drill: '10.2 mm', dec: '0.4016', mm: '10.20 mm', clear: '13.0 mm' },
+  { size: 'M16 x 2.0', series: 'METRIC', drill: '14.0 mm', dec: '0.5512', mm: '14.00 mm', clear: '17.0 mm' }
+];
+
+function filterTapTable() {
+  var q = document.getElementById('tap-search').value.trim().toLowerCase();
+  var series = document.getElementById('tap-series').value;
+  var tbody = document.getElementById('tap-tbody');
+  tbody.innerHTML = '';
+
+  tapData.filter(function(row) {
+    var matchSeries = series === 'ALL' || row.series === series;
+    var matchText = !q || row.size.toLowerCase().includes(q) || row.drill.toLowerCase().includes(q) || row.mm.toLowerCase().includes(q);
+    return matchSeries && matchText;
+  }).forEach(function(row) {
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td><strong>' + row.size + '</strong></td><td>' + row.series + '</td><td><strong>' + row.drill + '</strong></td><td>' + row.dec + '"</td><td>' + row.mm + '</td><td>' + row.clear + '</td>';
+    tbody.appendChild(tr);
+  });
+}
+
+function calcTaper() {
+  var D = parseFloat(document.getElementById('tp-large').value) || 0;
+  var d = parseFloat(document.getElementById('tp-small').value) || 0;
+  var L = parseFloat(document.getElementById('tp-len').value) || 0.001;
+
+  var diff = Math.abs(D - d);
+  var halfRad = Math.atan((diff / 2) / L);
+  var halfDeg = (halfRad * 180) / Math.PI;
+  var incDeg = halfDeg * 2;
+  var tpi = diff / L;
+  var tpf = tpi * 12;
+
+  document.getElementById('out-half-angle').textContent = halfDeg.toFixed(3) + ' deg';
+  document.getElementById('out-inc-angle').textContent = incDeg.toFixed(3) + ' deg';
+  document.getElementById('out-tpf').textContent = tpf.toFixed(4) + ' in/ft';
+  document.getElementById('out-tpi').textContent = tpi.toFixed(4) + ' in/in';
+}
+
+calcSpeedsFeeds();
+calcPCD();
+filterTapTable();
+calcTaper();
+</script>
+</body>
+</html>
