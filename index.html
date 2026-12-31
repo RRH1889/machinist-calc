@@ -4,9 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ShopCalc | Free Machinist Speeds & Feeds, Bolt Circle & Tap Drill Calculator</title>
-  <meta name="description" content="Free browser-based machinist calculators and shop reference guide: Speeds & Feeds (RPM/IPM), Bolt Circle (PCD) X/Y Coordinates, UNC/UNF/Metric Tap Drill Chart, and Right-Triangle Taper Solver." />
+  <meta name="description" content="Free browser-based machinist calculators and shop reference guide: Speeds & Feeds (RPM/IPM), Bolt Circle (PCD) X/Y Coordinates, UNC/UNF/Metric Tap Drill Chart, and Shop Taper Solver." />
   <meta name="robots" content="index, follow" />
-  <!-- Google AdSense Verification & Auto Ads (Publisher ID: ca-pub-6728724493431811) -->
   <script async src="https://googlesyndication.com" crossorigin="anonymous"></script>
   <style>
     :root {
@@ -77,19 +76,9 @@
       margin: 0 auto;
       padding: 1.75rem 1.25rem 3rem;
     }
-    .hero {
-      margin-bottom: 1.5rem;
-    }
-    .hero h1 {
-      font-size: 1.85rem;
-      line-height: 1.25;
-      margin-bottom: 0.5rem;
-    }
-    .hero p {
-      color: var(--muted);
-      max-width: 760px;
-      font-size: 1.02rem;
-    }
+    .hero { margin-bottom: 1.5rem; }
+    .hero h1 { font-size: 1.85rem; line-height: 1.25; margin-bottom: 0.5rem; }
+    .hero p { color: var(--muted); max-width: 760px; font-size: 1.02rem; }
     .tabs {
       display: flex;
       gap: 0.5rem;
@@ -123,23 +112,14 @@
       box-shadow: var(--shadow);
       margin-bottom: 1.5rem;
     }
-    .card h2 {
-      font-size: 1.3rem;
-      margin-bottom: 0.35rem;
-    }
-    .card-sub {
-      color: var(--muted);
-      font-size: 0.94rem;
-      margin-bottom: 1.25rem;
-    }
+    .card h2 { font-size: 1.3rem; margin-bottom: 0.35rem; }
+    .card-sub { color: var(--muted); font-size: 0.94rem; margin-bottom: 1.25rem; }
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 1.25rem;
     }
-    .form-group {
-      margin-bottom: 0.95rem;
-    }
+    .form-group { margin-bottom: 0.95rem; }
     label {
       display: block;
       font-size: 0.88rem;
@@ -165,7 +145,10 @@
       display: flex;
       gap: 0.45rem;
       flex-wrap: wrap;
+      align-items: center;
       margin-bottom: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
     }
     .chip {
       background: var(--surface-alt);
@@ -208,6 +191,7 @@
       font-weight: 600;
       font-size: 0.92rem;
       cursor: pointer;
+      margin-top: 0.5rem;
     }
     .btn-primary:hover { background: var(--primary-hover); }
     table {
@@ -244,17 +228,10 @@
       padding: 1rem;
       text-align: center;
     }
-    canvas {
-      max-width: 100%;
-      height: auto;
-    }
-    .guides-section {
-      margin-top: 2.25rem;
-    }
-    .guides-section h2 {
-      font-size: 1.45rem;
-      margin-bottom: 0.4rem;
-    }
+    canvas { max-width: 100%; height: auto; }
+    .canvas-note { font-size: 0.84rem; color: var(--muted); margin-top: 0.5rem; }
+    .guides-section { margin-top: 2.25rem; }
+    .guides-section h2 { font-size: 1.45rem; margin-bottom: 0.4rem; }
     .guides-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -268,16 +245,8 @@
       padding: 1.35rem;
       box-shadow: var(--shadow);
     }
-    .guide-card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.5rem;
-      color: var(--text);
-    }
-    .guide-card p {
-      font-size: 0.93rem;
-      color: var(--muted);
-      margin-bottom: 0.75rem;
-    }
+    .guide-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text); }
+    .guide-card p { font-size: 0.93rem; color: var(--muted); margin-bottom: 0.75rem; }
     .formula-pill {
       display: inline-block;
       background: var(--surface-alt);
@@ -287,6 +256,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.84rem;
       color: var(--text);
+      margin-bottom: 0.6rem;
     }
     footer {
       background: var(--surface);
@@ -305,11 +275,7 @@
       flex-wrap: wrap;
       gap: 1rem;
     }
-    .footer-links {
-      display: flex;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-    }
+    .footer-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
   </style>
 </head>
 <body>
@@ -334,10 +300,10 @@
   </section>
 
   <div class="tabs" role="tablist">
-    <button class="tab-btn active" onclick="switchTab('speeds', this)">1. Speeds &amp; Feeds</button>
-    <button class="tab-btn" onclick="switchTab('pcd', this)">2. Bolt Circle (PCD)</button>
-    <button class="tab-btn" onclick="switchTab('tap', this)">3. Tap Drill &amp; Threads</button>
-    <button class="tab-btn" onclick="switchTab('taper', this)">4. Taper &amp; Triangle Solver</button>
+    <button type="button" class="tab-btn active" onclick="switchTab('speeds', this)">1. Speeds &amp; Feeds</button>
+    <button type="button" class="tab-btn" onclick="switchTab('pcd', this)">2. Bolt Circle (PCD)</button>
+    <button type="button" class="tab-btn" onclick="switchTab('tap', this)">3. Tap Drill &amp; Threads</button>
+    <button type="button" class="tab-btn" onclick="switchTab('taper', this)">4. Taper &amp; Triangle Solver</button>
   </div>
 
   <!-- TOOL 1: SPEEDS & FEEDS -->
@@ -347,3 +313,4 @@
       <p class="card-sub">Select a material preset or enter custom cutting speed (SFM or m/min), cutter diameter, and chip load per tooth.</p>
 
       <div class="preset-row">
+        <span><strong>HSS Presets (Imperial):</strong></span>
